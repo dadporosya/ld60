@@ -17,6 +17,15 @@
       "dependencies": {},
       "hash": "1ed10f755fe9af06df9faa0b6f4b25bccd2b9911"
     },
+    "com.ii.analytics": {
+      "version": "file:C:/Users/inara/OneDrive/Documents/ilja/apps/II-Analitics/unity",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.unity.modules.jsonserialize": "1.0.0",
+        "com.unity.modules.unitywebrequest": "1.0.0"
+      }
+    },
     "com.kyrylokuzyk.primetween": {
       "version": "file:com.kyrylokuzyk.primetween",
       "depth": 0,

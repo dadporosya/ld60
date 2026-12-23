@@ -2,6 +2,7 @@
   "dependencies": {
     "com.coffee.ui-particle": "https://github.com/mob-sakai/ParticleEffectForUGUI.git",
     "com.gameanalytics.sdk": "https://github.com/GameAnalytics/GA-SDK-UNITY.git#8.3.0",
+    "com.ii.analytics": "file:C:/Users/inara/OneDrive/Documents/ilja/apps/II-Analitics/unity",
     "com.kyrylokuzyk.primetween": "file:com.kyrylokuzyk.primetween.tgz",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.ai.navigation": "2.0.9",

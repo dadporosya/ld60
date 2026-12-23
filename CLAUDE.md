@@ -35,6 +35,7 @@ Game scripts compile into `Assembly-CSharp` along with modular packages/asmdefs:
 - **EZ Camera Shake** (`Assets/_ARCHITECTURE/EZ-Camera-Shake-Unity-master`) — Camera shake management; integrated into `h` (Helpers) and camera components.
 - **UI Particle** (`com.coffee.ui-particle`, mob-sakai's ParticleEffectForUGUI, namespace `Coffee.UIExtensions`) — Renders `ParticleSystem`s within Canvas UI via the `UIParticle` component.
 - **rsg** (`com.xk.rsg`) — Promises and reactive utilities.
+- **II Analytics** (`com.ii.analytics`, a local package in `ilja/apps/II-Analitics/unity`, namespace `IIAnalytics`) — playtime and per-player totals on the user's own dashboard. The key is in `Assets/Resources/IIAnalyticsSettings.asset`; `Assets/_PROJECT/Scripts/Analytics/GameAnalyticsTracker.cs` sets the values next to its GameAnalytics events (listed in its summary). Never sends from the Editor.
 
 ## Architecture & Subsystems
 

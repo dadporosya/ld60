@@ -42,6 +42,10 @@ using UnityEngine.SceneManagement;
 ///
 /// <para>The SDK only sends from builds; in the editor it logs the calls when Info Log Editor is on in its
 /// settings.</para>
+///
+/// <para><b>II Analytics</b> (<c>com.ii.analytics</c>, key in <c>Resources/IIAnalyticsSettings</c>) gets one total per
+/// player next to its own playtime: <c>runs_started</c>, <c>level_&lt;level&gt;_played|passed|hopeful</c>,
+/// <c>ending_good</c>, <c>ending_death</c>.</para>
 /// </summary>
 public class GameAnalyticsTracker : MonoBehaviour
 {
@@ -152,9 +156,11 @@ public class GameAnalyticsTracker : MonoBehaviour
 
         FuneralGameManager.Phase phase = game.CurrentPhase;
         if (lastPhase == phase) return;
+        // With no intro dialogue the Intro phase is over before the first Update: the first phase seen starts the run.
+        bool first = lastPhase == null;
         lastPhase = phase;
 
-        if (phase == FuneralGameManager.Phase.Intro) StartRun();
+        if (first || phase == FuneralGameManager.Phase.Intro) StartRun();
         else if (phase == FuneralGameManager.Phase.Phone) Design("Phone:Opened", SongSeconds);
     }
 
@@ -164,6 +170,7 @@ public class GameAnalyticsTracker : MonoBehaviour
         activeLevel = null;
         runActive = true;
         GameAnalytics.NewProgressionEvent(GAProgressionStatus.Start, "Run");
+        IIAnalytics.Analytics.Add("runs_started", 1);
     }
 
     private void OnApplicationQuit()
@@ -183,6 +190,7 @@ public class GameAnalyticsTracker : MonoBehaviour
         levelStartTime = Time.unscaledTime;
         GameAnalytics.NewProgressionEvent(GAProgressionStatus.Start, "Run", activeLevel);
         Design($"Level:Started:{activeLevel}", levels.RoundsPlayed + 1);
+        IIAnalytics.Analytics.Set($"level_{activeLevel}_played", true);
     }
 
     private void OnLevelEnded(int index, bool won)
@@ -193,6 +201,8 @@ public class GameAnalyticsTracker : MonoBehaviour
         // LevelManager records the outcome before it raises onLevelWon / onLevelLost.
         LevelOutcome outcome = levels ? levels.LastOutcome : won ? LevelOutcome.Neutral : LevelOutcome.Bad;
         Design($"Level:{level}:{outcome}", lastDiceTotal);
+        if (outcome != LevelOutcome.Bad) IIAnalytics.Analytics.Set($"level_{level}_passed", true);
+        if (outcome == LevelOutcome.Hopeful) IIAnalytics.Analytics.Set($"level_{level}_hopeful", true);
         Design($"Level:Time:{level}", Mathf.Round(Time.unscaledTime - levelStartTime));
         if (activeLevel == level) activeLevel = null;
     }
@@ -240,6 +250,7 @@ public class GameAnalyticsTracker : MonoBehaviour
     private void OnGoodEnding()
     {
         Design("Ending:Good", SongSeconds);
+        IIAnalytics.Analytics.Set("ending_good", true);
         EndRun(GAProgressionStatus.Complete);
     }
 
@@ -255,6 +266,7 @@ public class GameAnalyticsTracker : MonoBehaviour
         }
 
         Design("Ending:Death", LevelsWon);
+        IIAnalytics.Analytics.Set("ending_death", true);
         EndRun(GAProgressionStatus.Fail);
     }
 
